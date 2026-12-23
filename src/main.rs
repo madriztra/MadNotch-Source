@@ -15,6 +15,7 @@ use tao::{
 use windows::core::{w, HSTRING};
 use windows::Win32::Foundation::*;
 use windows::Win32::System::{Registry::*, Threading::CreateMutexW};
+use windows::Win32::UI::Input::KeyboardAndMouse::*;
 use windows::Win32::UI::WindowsAndMessaging::*;
 use wry::{http::Response, PermissionKind, PermissionResponse, WebContext, WebViewBuilder, WebViewBuilderExtWindows};
 
@@ -34,20 +35,36 @@ fn settings_key() -> HSTRING {
     HSTRING::from(format!("Software\\{ID}"))
 }
 
-fn indonesian() -> bool {
+fn language() -> usize {
     let (mut b, mut n) = ([0u16; 8], 16u32);
-    unsafe {
+    let ok = unsafe {
         RegGetValueW(HKEY_CURRENT_USER, &settings_key(), w!("Lang"), RRF_RT_REG_SZ, None, Some(b.as_mut_ptr() as _), Some(&mut n)).is_ok()
-            && b[..2] == [b'i' as u16, b'd' as u16]
+    };
+    if !ok {
+        return 0;
     }
+    let code = String::from_utf16_lossy(&b[..2]);
+    tray::LANGS.iter().position(|l| *l == code).unwrap_or(0)
 }
 
-fn set_indonesian(on: bool) {
-    let v = HSTRING::from(if on { "id" } else { "en" });
+fn set_language(code: &str) {
+    let i = tray::LANGS.iter().position(|l| *l == code).unwrap_or(0);
+    let v = HSTRING::from(tray::LANGS[i]);
     unsafe {
         let _ = RegSetKeyValueW(HKEY_CURRENT_USER, &settings_key(), w!("Lang"), REG_SZ.0, Some(v.as_ptr() as _), 6);
     }
-    tray::INDO.store(on, Relaxed);
+    tray::LANG.store(i, Relaxed);
+}
+
+/// Menekan tombol volume Windows, jadi berlaku untuk semua pemutar.
+fn volume(steps: i32) {
+    let key = if steps > 0 { VK_VOLUME_UP } else { VK_VOLUME_DOWN };
+    for _ in 0..steps.unsigned_abs().min(10) {
+        unsafe {
+            keybd_event(key.0 as u8, 0, KEYBD_EVENT_FLAGS(0), 0);
+            keybd_event(key.0 as u8, 0, KEYEVENTF_KEYUP, 0);
+        }
+    }
 }
 
 fn autostart() -> bool {
@@ -102,7 +119,7 @@ fn main() {
         SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex | WS_EX_TOOLWINDOW.0 as isize);
     }
 
-    tray::INDO.store(indonesian(), Relaxed);
+    tray::LANG.store(language(), Relaxed);
     tray::start(event_loop.create_proxy());
     let (art, cmd) = media::start(event_loop.create_proxy(), window.hwnd() as isize);
     let data = std::env::var_os("LOCALAPPDATA")
@@ -116,7 +133,7 @@ fn main() {
     let builder = builder.with_additional_browser_args("--remote-debugging-port=9333 --autoplay-policy=no-user-gesture-required");
     let webview = builder
         .with_transparent(true)
-        .with_initialization_script(&format!("window.AUTO={};window.LANG0='{}'", autostart(), if indonesian() { "id" } else { "en" }))
+        .with_initialization_script(&format!("window.AUTO={};window.LANG0='{}'", autostart(), tray::LANGS[language()]))
         .with_https_scheme(true)
         .with_custom_protocol("madnotch".into(), move |_, req| {
             let (mime, body): (&str, Vec<u8>) = if req.uri().path().starts_with("/art") {
@@ -159,11 +176,12 @@ fn main() {
                         js(if id == tray::OPEN { "openFrom('play')" } else { "openFrom('set')" });
                     }
                     tray::TOGGLE => reveal(hwnd, tray::HIDDEN.load(Relaxed)),
-                    tray::ENGLISH => js("setLang('en')"),
-                    tray::INDONESIAN => js("setLang('id')"),
                     tray::QUIT => {
                         tray::remove();
                         *flow = ControlFlow::Exit;
+                    }
+                    i if i >= tray::LANG_BASE && ((i - tray::LANG_BASE) as usize) < tray::LANGS.len() => {
+                        js(&format!("setLang('{}')", tray::LANGS[(i - tray::LANG_BASE) as usize]));
                     }
                     _ => {}
                 }
@@ -188,7 +206,8 @@ fn main() {
                         }
                     }
                     "auto" => set_autostart(v["on"].as_bool().unwrap_or(false)),
-                    "lang" => set_indonesian(v["v"] == "id"),
+                    "lang" => set_language(v["v"].as_str().unwrap_or("en")),
+                    "vol" => volume(n("t") as i32),
                     "show" => reveal(hwnd, true),
                     "quit" => {
                         tray::remove();

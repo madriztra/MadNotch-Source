@@ -1,6 +1,6 @@
 //! Ikon di system tray: buka panel, tampil/sembunyi, atur UI, bahasa, dan keluar.
 use crate::{Msg, ID};
-use std::sync::atomic::{AtomicBool, AtomicIsize, Ordering::Relaxed};
+use std::sync::atomic::{AtomicBool, AtomicIsize, AtomicUsize, Ordering::Relaxed};
 use std::sync::{Mutex, OnceLock};
 use tao::event_loop::EventLoopProxy;
 use windows::core::{w, HSTRING, PCWSTR};
@@ -11,11 +11,13 @@ use windows::Win32::UI::{Shell::*, WindowsAndMessaging::*};
 pub const OPEN: u32 = 1;
 pub const TOGGLE: u32 = 2;
 pub const CUSTOMIZE: u32 = 3;
-pub const ENGLISH: u32 = 4;
-pub const INDONESIAN: u32 = 5;
 pub const QUIT: u32 = 6;
+/// ID menu bahasa = LANG_BASE + indeks di LANGS.
+pub const LANG_BASE: u32 = 100;
+pub const LANGS: [&str; 5] = ["en", "id", "fa", "tr", "az"];
+const NAMES: [&str; 5] = ["English", "Bahasa Indonesia", "فارسی", "Türkçe", "Azərbaycanca"];
 
-pub static INDO: AtomicBool = AtomicBool::new(false);
+pub static LANG: AtomicUsize = AtomicUsize::new(0);
 pub static HIDDEN: AtomicBool = AtomicBool::new(false);
 static HWND_TRAY: AtomicIsize = AtomicIsize::new(0);
 static PROXY: OnceLock<Mutex<EventLoopProxy<Msg>>> = OnceLock::new();
@@ -46,19 +48,25 @@ fn send(id: u32) {
 }
 
 unsafe fn menu(h: HWND) {
-    let id = INDO.load(Relaxed);
-    let t = |en: &str, indo: &str| HSTRING::from(if id { indo } else { en });
+    let cur = LANG.load(Relaxed).min(LANGS.len() - 1);
+    // Urutan teks: en, id, fa, tr, az.
+    let t = |s: [&str; 5]| HSTRING::from(s[cur]);
     let (Ok(m), Ok(lang)) = (CreatePopupMenu(), CreatePopupMenu()) else { return };
     let check = |on: bool| if on { MF_STRING | MF_CHECKED } else { MF_STRING };
-    let _ = AppendMenuW(lang, check(!id), ENGLISH as usize, w!("English"));
-    let _ = AppendMenuW(lang, check(id), INDONESIAN as usize, w!("Bahasa Indonesia"));
-    let _ = AppendMenuW(m, MF_STRING, OPEN as usize, &t("Open panel", "Buka panel"));
-    let toggle = if HIDDEN.load(Relaxed) { t("Show notch", "Tampilkan notch") } else { t("Hide notch", "Sembunyikan notch") };
+    for (i, name) in NAMES.iter().enumerate() {
+        let _ = AppendMenuW(lang, check(i == cur), LANG_BASE as usize + i, &HSTRING::from(*name));
+    }
+    let _ = AppendMenuW(m, MF_STRING, OPEN as usize, &t(["Open panel", "Buka panel", "باز کردن پنل", "Paneli aç", "Paneli aç"]));
+    let toggle = if HIDDEN.load(Relaxed) {
+        t(["Show notch", "Tampilkan notch", "نمایش ناچ", "Çentiği göster", "Çentiyi göstər"])
+    } else {
+        t(["Hide notch", "Sembunyikan notch", "پنهان کردن ناچ", "Çentiği gizle", "Çentiyi gizlət"])
+    };
     let _ = AppendMenuW(m, MF_STRING, TOGGLE as usize, &toggle);
-    let _ = AppendMenuW(m, MF_STRING, CUSTOMIZE as usize, &t("Customize", "Atur UI"));
-    let _ = AppendMenuW(m, MF_POPUP, lang.0 as usize, &t("Language", "Bahasa"));
+    let _ = AppendMenuW(m, MF_STRING, CUSTOMIZE as usize, &t(["Customize", "Atur UI", "تنظیمات", "Ayarlar", "Ayarlar"]));
+    let _ = AppendMenuW(m, MF_POPUP, lang.0 as usize, &t(["Language", "Bahasa", "زبان", "Dil", "Dil"]));
     let _ = AppendMenuW(m, MF_SEPARATOR, 0, None);
-    let _ = AppendMenuW(m, MF_STRING, QUIT as usize, &t("Quit MadNotch", "Matikan MadNotch"));
+    let _ = AppendMenuW(m, MF_STRING, QUIT as usize, &t(["Quit MadNotch", "Matikan MadNotch", "خروج از MadNotch", "MadNotch'tan çık", "MadNotch-dan çıx"]));
     let mut p = POINT::default();
     let _ = GetCursorPos(&mut p);
     // Tanpa ini menu tidak menutup saat pengguna klik di luar.
