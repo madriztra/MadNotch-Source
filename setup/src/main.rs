@@ -139,12 +139,15 @@ fn uninstall(dir: &Path, prog: Progress) -> std::io::Result<()> {
     Ok(())
 }
 
-fn indonesian() -> bool {
+const LANGS: [&str; 5] = ["en", "id", "fa", "tr", "az"];
+
+fn language() -> &'static str {
     let (mut b, mut n) = ([0u16; 8], 16u32);
-    unsafe {
+    let ok = unsafe {
         RegGetValueW(HKEY_CURRENT_USER, SETTINGS, w!("Lang"), RRF_RT_REG_SZ, None, Some(b.as_mut_ptr() as _), Some(&mut n)).is_ok()
-            && b[..2] == [b'i' as u16, b'd' as u16]
-    }
+    };
+    let code = String::from_utf16_lossy(&b[..2]);
+    LANGS.into_iter().find(|l| ok && *l == code).unwrap_or("en")
 }
 
 fn autostart() -> bool {
@@ -206,7 +209,7 @@ fn ui(dir: PathBuf, un: bool) {
     }
     let info = format!(
         "window.INFO={{un:{un},old:{},auto:{},lang:'{}',ver:'{}'}}",
-        dir.join("MadNotch.exe").exists(), autostart(), if indonesian() { "id" } else { "en" }, env!("CARGO_PKG_VERSION")
+        dir.join("MadNotch.exe").exists(), autostart(), language(), env!("CARGO_PKG_VERSION")
     );
     let tmp = env::temp_dir().join(format!("MadNotch-Setup-{}", std::process::id()));
     let mut ctx = WebContext::new(Some(tmp.clone()));
@@ -256,7 +259,7 @@ fn ui(dir: PathBuf, un: bool) {
                     quit = true;
                 }
                 c if c.starts_with("go") => {
-                    let lang = if c.ends_with("id") { "id" } else { "en" };
+                    let lang = LANGS.into_iter().find(|l| c.ends_with(l)).unwrap_or("en");
                     let (desktop, auto) = (c.get(3..4) == Some("1"), c.get(5..6) == Some("1"));
                     let (dir, proxy) = (dir.clone(), proxy.clone());
                     thread::spawn(move || {

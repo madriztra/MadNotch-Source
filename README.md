@@ -1,4 +1,32 @@
-<p align="center"><img src="assets/icon.png" width="112" alt="MadNotch icon"></p>
+<div align="center">
+
+# MadNotch
+
+**موسیقی، متن آهنگ، زنگ و هوا در بالای صفحه‌ی ویندوز**
+
+Müzik, sözler, alarm ve hava durumu ekranınızın üstünde
+
+[![Download](https://img.shields.io/badge/دانلود_برای_ویندوز-Download-6c5ce7?style=for-the-badge&logo=windows)](https://github.com/Vahid2585/MadNotch-Source-Persian/releases/latest/download/MadNotch-Setup.exe)
+
+Windows 10/11 (64-bit) | فارسی | Türkçe | Azərbaycanca
+
+<img src="images/screenshots/fa-player.png" width="600" alt="پخش‌کننده به فارسی">
+
+| هوا | تنظیمات |
+|:---:|:---:|
+| <img src="images/screenshots/fa-weather.png" width="400"> | <img src="images/screenshots/fa-settings.png" width="400"> |
+
+## Türkçe
+
+<img src="images/screenshots/tr-player.png" width="600" alt="Türkçe oynatıcı">
+
+| Hava | Ayarlar |
+|:---:|:---:|
+| <img src="images/screenshots/tr-weather.png" width="400"> | <img src="images/screenshots/tr-settings.png" width="400"> |
+
+</div>
+
+---
 
 <h1 align="center">MadNotch</h1>
 

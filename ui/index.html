@@ -27,17 +27,17 @@ svg{width:18px;height:18px;fill:currentColor;display:block}
 nav{display:flex;gap:2px;align-items:center}
 nav button{padding:3px 9px;border-radius:9px;opacity:.68;transition:.2s}nav button:hover{opacity:1;background:#ffffff14}
 nav button.s{opacity:1;font-weight:600;background:#ffffff2b}
-nav span{margin-left:auto;opacity:.75;font-size:11px}
+nav span{margin-inline-start:auto;opacity:.75;font-size:11px}
 .p{flex:1;min-height:0;display:none}.p.s{display:flex;gap:12px}
-#play .art{width:112px;height:112px;border-radius:14px;align-self:center}
+#play .art{width:100px;height:100px;border-radius:14px;align-self:center}
 #m{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
 #m h1{font-size:15px;line-height:1.25;font-weight:650}#ma{opacity:.72}#ml{opacity:.9;height:16px}
 #bar{height:12px;display:flex;align-items:center;cursor:pointer}#bar div{height:4px;flex:1;border-radius:4px;background:#ffffff2b;overflow:hidden}
 #bar i{display:block;height:100%;width:0;border-radius:4px;background:#fff}
 .tm{display:flex;justify-content:space-between;font-size:10px;line-height:1;opacity:.65;font-variant-numeric:tabular-nums}
-.ct{display:flex;align-items:center;gap:4px}#rg .ct{gap:8px}
-.ct button,.ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;transition:.15s}.ct button:hover,.ic:hover{background:#ffffff22}.ct button:active{transform:scale(.92)}
-.ct #pp{width:32px;height:32px;background:#fff;color:#111}
+.ct{display:flex;align-items:center;gap:3px}#rg .ct{gap:8px}
+.ct button,.ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;transition:.15s}.ct button:hover,.ic:hover{background:#ffffff22}.ct button:active{transform:scale(.92)}
+.ct #pp{width:30px;height:30px;background:#fff;color:#111}
 .ct svg{width:16px;height:16px}#op{margin-left:auto}
 #side{width:100px;flex:none;display:flex;flex-direction:column;gap:6px}#side .big{font-size:18px}
 .cd{border-radius:11px;padding:5px 9px;background:#ffffff17;flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
@@ -59,18 +59,23 @@ input[type=checkbox]{appearance:none;width:28px;height:16px;border-radius:8px;ba
 .sg{display:flex;background:#0005;border-radius:8px;padding:2px}.sg button{padding:2px 8px;border-radius:7px}.sg .s{background:#ffffff33}
 #dg{cursor:ew-resize;touch-action:none}
 #rg{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;}#n:has(#rg.s) #x,#n:has(#rg.s) #c{visibility:hidden}#rg.s{display:flex}#rg .big{font-size:36px;animation:pu .7s infinite alternate}@keyframes pu{to{transform:scale(1.07)}}
+.ct .md{position:relative;opacity:.5}.ct .md.on{opacity:1;background:#ffffff33}
+#rp.one:after{content:"1";position:absolute;right:2px;bottom:0;font-size:9px;font-weight:700}
+.ct,#bar,.tm,#wd{direction:ltr}
+[dir=rtl] #wd{direction:rtl}[dir=rtl] #m{text-align:right}
+select{font:inherit;color:#fff;background:#0006;border:0;border-radius:8px;padding:3px 6px;color-scheme:dark;cursor:pointer}
 .still *{animation:none!important;transition:none!important}
 </style></head><body><div id="z"><div id="n">
-<div id="c"><div class="art"></div><div id="ct" class="sl"></div><div class="eq"><i></i><i></i><i></i><i></i></div><span id="cw"></span><b id="cc"></b></div>
+<div id="c"><div class="art"></div><div id="ct" dir="auto" class="sl"></div><div class="eq"><i></i><i></i><i></i><i></i></div><span id="cw"></span><b id="cc"></b></div>
 <div id="x"><nav><button data-p="play">Player</button><button data-p="lyr">Lyrics</button><button data-p="alm">Alarm</button><button data-p="wea">Weather</button><button data-p="set">Customize</button><span id="nx"></span></nav>
-<div class="p" id="play"><div class="art"></div><div id="m"><h1 class="el" id="mt"></h1><div class="el" id="ma"></div><div class="sl" id="ml"></div><div id="bar"><div><i></i></div></div><div class="tm"><span id="t1"></span><span id="t2"></span></div>
-<div class="ct"><button id="pv" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button><button id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path/></svg></button><button id="nt" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button><button id="op" title="Open audio files" aria-label="Open audio files"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2h9v12H3zm8 5v6l5-3z" fill-rule="evenodd"/></svg></button><input id="fi" type="file" accept="audio/*" multiple hidden></div></div>
+<div class="p" id="play"><div class="art"></div><div id="m"><h1 class="el" id="mt" dir="auto"></h1><div class="el" id="ma" dir="auto"></div><div class="sl" id="ml" dir="auto"></div><div id="bar"><div><i></i></div></div><div class="tm"><span id="t1"></span><span id="t2"></span></div>
+<div class="ct"><button id="sf" class="md" title="Shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4zm.3 9.4-1.4 1.4 3.1 3.1-2 2.1H20v-5.5l-2 2z"/></svg></button><button id="pv" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button><button id="pp" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path/></svg></button><button id="nt" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button><button id="rp" class="md" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button><button id="op" title="Open audio files" aria-label="Open audio files"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2h9v12H3zm8 5v6l5-3z" fill-rule="evenodd"/></svg></button><input id="fi" type="file" multiple hidden></div></div>
 <div id="side"><div class="cd"><div class="big" id="k1"></div><div class="sm" id="k2"></div></div><div class="cd"><div class="big" id="w1"></div><div class="sm el" id="w2"></div><div class="sm el" id="w3"></div></div></div></div>
 <div class="p" id="lyr"><div id="ly"></div></div>
 <div class="p" id="alm"><form id="af"><input type="time" id="at" required aria-label="Alarm time"><input type="text" id="an" placeholder="Alarm name" maxlength="40"><button class="bt pr">Add alarm</button></form><div id="al"></div></div>
 <div class="p" id="wea"><div class="cd" id="wn"><div class="big" id="v1"></div><div id="v2"></div><div class="sm" id="v3"></div><div class="sm el" id="v4"></div></div><div id="wd"></div></div>
 <div class="p" id="set">
-<div class="ro">Language<div class="sg" id="lg"><button data-v="en">English</button><button data-v="id">Indonesia</button></div></div><div class="ro">Color<div class="sw" id="sw"></div></div><label>Notch width<input type="range" min="220" max="460" step="10" data-s="w"></label>
+<div class="ro">Language<select id="lg" aria-label="Language"><option value="en">English</option><option value="id">Indonesia</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="az">Azərbaycanca</option></select></div><div class="ro">Color<div class="sw" id="sw"></div></div><label>Notch width<input type="range" min="220" max="460" step="10" data-s="w"></label>
 <label>Opacity<input type="range" min="35" max="100" data-s="op"></label><label>Corners<input type="range" min="8" max="44" data-s="r"></label>
 <label>Size<input type="range" min="80" max="140" step="5" data-s="k"></label>
 <div class="ro">Position<span style="display:flex;gap:6px"><button class="bt" id="dg">Drag ↔</button><button class="bt" id="ce">Center</button></span></div><label>City<input type="text" id="ci" placeholder="Automatic (GPS)" style="width:105px"></label>
@@ -88,14 +93,13 @@ const D={c:0,op:72,r:26,k:100,w:300,x:0,ly:true,we:true,se:false,ho:true,an:true
 let S={...D,...load('ui2',{})},open=false,ring=null,busy=false,inside=false,tab='play',M=null,N=null,L=[],Lk=null,li=-1,shrink,hov,pin=0;
 let AL=load('alarms',[]),snz=null,ac,bt;
 const au=$('au');let Q=[],qi=0,url;
-/* ---- bahasa: teks asli Inggris, terjemahan Indonesia ---- */
-const ID={Lyrics:'Lirik',Weather:'Cuaca',Customize:'Atur UI',Previous:'Sebelumnya','Play or pause':'Putar atau jeda',Next:'Berikutnya','Open audio files':'Buka file lagu','Alarm time':'Jam alarm','Alarm name':'Nama alarm','Add alarm':'Tambah alarm',Language:'Bahasa',Color:'Warna',Opacity:'Kepekatan',Corners:'Lengkungan',Size:'Ukuran','Notch width':'Lebar notch',Position:'Posisi','Drag ↔':'Geser ↔',Center:'Tengah',City:'Kota','Automatic (GPS)':'Otomatis (GPS)','Lyrics in notch':'Lirik di notch','Weather in notch':'Cuaca di notch','Show seconds':'Tampilkan detik','Open on hover':'Buka saat hover',Animations:'Animasi','Start with Windows':'Nyala bareng Windows',Quit:'Matikan','Snooze 5 min':'Tunda 5 menit',Stop:'Matikan',
-'Nothing playing':'Belum ada lagu','Unknown artist':'Artis tidak dikenal','Play a song or open a file':'Putar lagu atau buka file','Local file':'File lokal','Play a song to see its lyrics':'Putar lagu untuk melihat liriknya','Finding lyrics…':'Mencari lirik…','No lyrics found':'Lirik tidak ditemukan','Could not load lyrics. Check your connection.':'Lirik gagal dimuat, cek koneksi internet','Alarm snoozed':'Alarm ditunda','Every day':'Setiap hari','No alarms yet':'Belum ada alarm','Turn on alarm':'Aktifkan alarm','Delete alarm':'Hapus alarm',
-Clear:'Cerah','Partly cloudy':'Cerah berawan',Cloudy:'Berawan',Foggy:'Berkabut',Drizzle:'Gerimis',Rain:'Hujan',Snow:'Salju','Heavy rain':'Hujan deras','Snow showers':'Hujan salju',Thunderstorm:'Badai petir','feels like':'terasa',Humidity:'Lembap',Wind:'Angin','km/h':'km/j',Now:'Kini','Chosen city':'Kota pilihan','Estimated from internet':'Perkiraan dari internet','City not found':'Kota tidak ditemukan','Could not load weather':'Cuaca gagal dimuat'};
-let lang=window.LANG0==='id'?'id':'en',lm='';const t_=e=>lang=='id'&&ID[e]||e,loc=()=>lang=='id'?'id-ID':'en-GB',TX=[];
-for(const root of [$('x'),$('rg')]){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode()){const e=w.currentNode.data.trim();if(ID[e])TX.push((n=>()=>n.data=t_(e))(w.currentNode))}root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(n=>['placeholder','title','aria-label'].forEach(a=>{const e=n.getAttribute(a);if(ID[e])TX.push(()=>n.setAttribute(a,t_(e)))}))}
-function setLang(v,quiet){lang=v;document.documentElement.lang=v;TX.forEach(x=>x());A('#lg button').forEach(b=>b.classList.toggle('s',b.dataset.v==v));if(quiet)return;send({c:'lang',v});if(lm)msg(lm);alarms();draw();weather()}
-A('#lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.v));
+/* ---- bahasa: kunci Inggris -> [id, fa, tr, az] ---- */
+const TR={"Player":["Player","پخش‌کننده","Oynatıcı","Pleyer"],"Lyrics":["Lirik","متن آهنگ","Sözler","Sözlər"],"Alarm":["Alarm","زنگ","Alarm","Siqnal"],"Weather":["Cuaca","هوا","Hava","Hava"],"Customize":["Atur UI","تنظیمات","Ayarlar","Ayarlar"],"Previous":["Sebelumnya","قبلی","Önceki","Əvvəlki"],"Play or pause":["Putar atau jeda","پخش یا توقف","Oynat / duraklat","Oxut / dayandır"],"Next":["Berikutnya","بعدی","Sonraki","Növbəti"],"Open audio files":["Buka file lagu","باز کردن آهنگ","Şarkı dosyası aç","Mahnı faylı aç"],"Shuffle":["Acak","پخش تصادفی","Karışık çal","Qarışıq oxut"],"Repeat off":["Tanpa ulang","تکرار خاموش","Tekrar kapalı","Təkrar bağlı"],"Repeat album":["Ulangi album","تکرار آلبوم","Albümü tekrarla","Albomu təkrarla"],"Repeat one":["Ulangi satu","تکرار یک آهنگ","Şarkıyı tekrarla","Mahnını təkrarla"],"Alarm time":["Jam alarm","ساعت زنگ","Alarm saati","Siqnal vaxtı"],"Alarm name":["Nama alarm","نام زنگ","Alarm adı","Siqnalın adı"],"Add alarm":["Tambah alarm","افزودن زنگ","Alarm ekle","Siqnal əlavə et"],"Language":["Bahasa","زبان","Dil","Dil"],"Color":["Warna","رنگ","Renk","Rəng"],"Opacity":["Kepekatan","شفافیت","Opaklık","Tutqunluq"],"Corners":["Lengkungan","گردی گوشه‌ها","Köşeler","Künclər"],"Size":["Ukuran","اندازه","Boyut","Ölçü"],"Notch width":["Lebar notch","عرض ناچ","Çentik genişliği","Çentik eni"],"Position":["Posisi","موقعیت","Konum","Mövqe"],"Drag ↔":["Geser ↔","بکشید ↔","Sürükle ↔","Sürüşdür ↔"],"Center":["Tengah","وسط","Ortala","Mərkəz"],"City":["Kota","شهر","Şehir","Şəhər"],"Automatic (GPS)":["Otomatis (GPS)","خودکار (GPS)","Otomatik (GPS)","Avtomatik (GPS)"],"Lyrics in notch":["Lirik di notch","متن آهنگ در ناچ","Çentikte sözler","Çentikdə sözlər"],"Weather in notch":["Cuaca di notch","هوا در ناچ","Çentikte hava","Çentikdə hava"],"Show seconds":["Tampilkan detik","نمایش ثانیه","Saniyeyi göster","Saniyəni göstər"],"Open on hover":["Buka saat hover","باز شدن با ماوس","Üzerine gelince aç","Üzərinə gələndə aç"],"Animations":["Animasi","پویانمایی","Animasyonlar","Animasiyalar"],"Start with Windows":["Nyala bareng Windows","اجرا با ویندوز","Windows ile başlat","Windows ilə başlat"],"Reset":["Reset","بازنشانی","Sıfırla","Sıfırla"],"Quit":["Matikan","خروج","Çıkış","Çıxış"],"Snooze 5 min":["Tunda 5 menit","تعویق ۵ دقیقه","5 dk ertele","5 dəq təxirə sal"],"Stop":["Matikan","توقف","Durdur","Dayandır"],"Nothing playing":["Belum ada lagu","آهنگی پخش نمی‌شود","Çalan şarkı yok","Heç nə oxunmur"],"Unknown artist":["Artis tidak dikenal","خواننده ناشناس","Bilinmeyen sanatçı","Naməlum ifaçı"],"Play a song or open a file":["Putar lagu atau buka file","آهنگی پخش یا باز کنید","Şarkı çalın veya dosya açın","Mahnı oxudun və ya fayl açın"],"Local file":["File lokal","فایل محلی","Yerel dosya","Yerli fayl"],"Play a song to see its lyrics":["Putar lagu untuk melihat liriknya","برای دیدن متن، آهنگی پخش کنید","Sözleri görmek için şarkı çalın","Sözləri görmək üçün mahnı oxudun"],"Finding lyrics…":["Mencari lirik…","در حال جستجوی متن…","Sözler aranıyor…","Sözlər axtarılır…"],"No lyrics found":["Lirik tidak ditemukan","متنی پیدا نشد","Söz bulunamadı","Söz tapılmadı"],"Could not load lyrics. Check your connection.":["Lirik gagal dimuat, cek koneksi internet","متن بارگیری نشد. اینترنت را بررسی کنید.","Sözler yüklenemedi. Bağlantınızı kontrol edin.","Sözlər yüklənmədi. İnternet bağlantısını yoxlayın."],"Alarm snoozed":["Alarm ditunda","زنگ به تعویق افتاد","Alarm ertelendi","Siqnal təxirə salındı"],"Every day":["Setiap hari","هر روز","Her gün","Hər gün"],"No alarms yet":["Belum ada alarm","هنوز زنگی ندارید","Henüz alarm yok","Hələ siqnal yoxdur"],"Turn on alarm":["Aktifkan alarm","فعال کردن زنگ","Alarmı aç","Siqnalı aç"],"Delete alarm":["Hapus alarm","حذف زنگ","Alarmı sil","Siqnalı sil"],"Clear":["Cerah","صاف","Açık","Açıq"],"Partly cloudy":["Cerah berawan","نیمه‌ابری","Parçalı bulutlu","Az buludlu"],"Cloudy":["Berawan","ابری","Bulutlu","Buludlu"],"Foggy":["Berkabut","مه‌آلود","Sisli","Dumanlı"],"Drizzle":["Gerimis","نم‌نم باران","Çisenti","Çiskin"],"Rain":["Hujan","بارانی","Yağmurlu","Yağışlı"],"Snow":["Salju","برفی","Karlı","Qarlı"],"Heavy rain":["Hujan deras","باران شدید","Kuvvetli yağmur","Güclü yağış"],"Snow showers":["Hujan salju","رگبار برف","Kar sağanağı","Qar yağışı"],"Thunderstorm":["Badai petir","رعد و برق","Gök gürültülü fırtına","Şimşəkli tufan"],"feels like":["terasa","دمای محسوس","hissedilen","hiss olunan"],"Humidity":["Lembap","رطوبت","Nem","Rütubət"],"Wind":["Angin","باد","Rüzgar","Külək"],"km/h":["km/j","کیلومتر/ساعت","km/sa","km/saat"],"Now":["Kini","اکنون","Şimdi","İndi"],"Chosen city":["Kota pilihan","شهر انتخابی","Seçilen şehir","Seçilmiş şəhər"],"Estimated from internet":["Perkiraan dari internet","تخمین از اینترنت","İnternetten tahmin","İnternetdən təxmin"],"City not found":["Kota tidak ditemukan","شهر پیدا نشد","Şehir bulunamadı","Şəhər tapılmadı"],"Could not load weather":["Cuaca gagal dimuat","دریافت آب‌وهوا ناموفق بود","Hava durumu alınamadı","Hava məlumatı alınmadı"]};
+const LC={en:'en-GB',id:'id-ID',fa:'fa-IR',tr:'tr-TR',az:'az-Latn-AZ'},LI={id:0,fa:1,tr:2,az:3};
+let lang=LC[window.LANG0]?window.LANG0:'en',lm='';const t_=e=>TR[e]?.[LI[lang]]||e,loc=()=>LC[lang],TX=[];
+for(const root of [$('x'),$('rg')]){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(w.nextNode()){const e=w.currentNode.data.trim();if(TR[e])TX.push((n=>()=>n.data=t_(e))(w.currentNode))}root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(n=>['placeholder','title','aria-label'].forEach(a=>{const e=n.getAttribute(a);if(TR[e])TX.push(()=>n.setAttribute(a,t_(e)))}))}
+function setLang(v,quiet){lang=v;document.documentElement.lang=v;for(const i of ['x','rg','ly'])$(i).dir=v=='fa'?'rtl':'ltr';TX.forEach(x=>x());$('lg').value=v;modes();if(quiet)return;send({c:'lang',v});if(lm)msg(lm);alarms();draw();weather()}
+$('lg').onchange=()=>{$('lg').blur();setLang($('lg').value)};
 /* ---- ukuran jendela & tampilan ---- */
 function rect(){const k=S.k/100,w=open?488:S.w+28,h=open?172:30;send({c:'rect',w:w*k,h:h*k,x:S.x,y:0})}
 function size(){$('n').style.width=open?'':S.w+'px'}
@@ -106,7 +110,7 @@ function show(p){tab=p;A('.p').forEach(e=>e.classList.toggle('s',e.id==p));A('na
 A('nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
 /* dibuka dari tray: tahan sebentar sampai mouse sampai ke panel */
 function openFrom(p){show(p);pin=Date.now()+6e3;setOpen(true)}
-function leave(){if(Date.now()>pin&&!ring&&!busy&&!/^(text|time)$/.test(document.activeElement?.type||''))setOpen(false)}
+function leave(){if(Date.now()>pin&&!ring&&!busy&&!/^(text|time|select-one)$/.test(document.activeElement?.type||''))setOpen(false)}
 $('n').onmouseenter=()=>{if(S.ho)hov=setTimeout(()=>setOpen(true),110)};$('n').onmouseleave=()=>{clearTimeout(hov);leave()};$('c').onclick=()=>setOpen(true);
 oncontextmenu=e=>{e.preventDefault();show('set');setOpen(true)};
 onblur=()=>{if(!ring&&!busy)setTimeout(()=>{if(!inside)leave()},150)};
@@ -118,12 +122,22 @@ $('dg').onpointerup=$('dg').onpointercancel=()=>{busy=false;$('dg').onpointermov
 $('ce').onclick=()=>{S.x=0;apply();rect()};$('rs').onclick=()=>{S={...D,au:S.au,city:S.city};apply();rect()};$('qt').onclick=()=>send({c:'quit'});
 $('ci').onchange=()=>{S.city=$('ci').value.trim();save('ui2',S);weather()};$('ci').onkeydown=e=>{if(e.key=='Enter')$('ci').blur()};
 /* ---- musik ---- */
-$('op').onclick=()=>$('fi').click();$('fi').onchange=e=>{if(e.target.files.length){Q=[...e.target.files];local(0)}e.target.value=''};
-function local(i){if(!Q.length)return;qi=(i+Q.length)%Q.length;URL.revokeObjectURL(url);au.src=url=URL.createObjectURL(Q[qi]);au.play().catch(()=>{});draw()}
-au.onended=()=>local(qi+1);au.onplay=au.onpause=()=>draw();
+$('op').onclick=()=>$('fi').click();
+const AUDIO=/\.(mp3|m4a|aac|flac|wav|ogg|oga|opus|weba)$/i,coll=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+let order=[],oi=0,shuf=load('shuf',false),rep=load('rep',1); /* rep: 0 mati, 1 semua, 2 satu */
+function mix(first){order=Q.map((_,i)=>i);if(shuf){for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}if(first!==undefined){order.splice(order.indexOf(first),1);order.unshift(first)}}oi=first===undefined?0:order.indexOf(first)}
+function queue(files){if(!files.length)return;Q=files;mix();local(order[0])}
+$('fi').onchange=e=>{queue([...e.target.files].filter(f=>AUDIO.test(f.name)).sort((x,y)=>coll.compare(x.name,y.name)));e.target.value=''};
+function local(i){if(!Q.length)return;qi=i;URL.revokeObjectURL(url);au.src=url=URL.createObjectURL(Q[qi]);au.play().catch(()=>{});draw()}
+function step(d){if(!Q.length)return;oi+=d;if(oi>=order.length){mix();oi=0}if(oi<0)oi=order.length-1;local(order[oi])}
+au.onended=()=>{if(rep==2){au.currentTime=0;au.play()}else if(rep==1||oi<order.length-1)step(1);else draw()};au.onplay=au.onpause=()=>draw();
+function modes(){$('sf').classList.toggle('on',shuf);$('sf').setAttribute('aria-pressed',shuf);$('rp').classList.toggle('on',rep>0);$('rp').classList.toggle('one',rep==2);$('rp').title=t_(['Repeat off','Repeat album','Repeat one'][rep]);$('rp').ariaLabel=$('rp').title}
+$('sf').onclick=()=>{shuf=!shuf;save('shuf',shuf);if(Q.length)mix(qi);modes()};$('rp').onclick=()=>{rep=(rep+1)%3;save('rep',rep);modes()};
+/* roda mouse: volume Windows, kecuali di daftar yang bisa digulir */
+let wh=0;addEventListener('wheel',e=>{for(let n=e.target;n&&n!==document.body;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return;e.preventDefault();wh+=e.deltaY;const k=Math.trunc(wh/50);if(k){wh-=k*50;send({c:'vol',t:-k})}},{passive:false});
 function cur(){if(Q.length&&(!au.paused||!(N&&N.play))){const p=Q[qi].name.replace(/\.[^.]+$/,'').split(' - ');return{loc:true,title:p.length>1?p.slice(1).join(' - '):p[0],artist:p.length>1?p[0]:t_('Local file'),na:p.length<2,play:!au.paused,pos:au.currentTime,dur:au.duration||0,art:''}}
 if(!N||!N.title)return null;return{...N,pos:Math.min(N.pos+(N.play?(performance.now()-N.at)/1e3:0),N.dur||1e9)}}
-function cmd(c,t){if(M?.loc){if(c=='toggle')au.paused?au.play():au.pause();if(c=='next')local(qi+1);if(c=='prev')local(qi-1);if(c=='seek')au.currentTime=t}else{send({c,t});if(c=='seek'&&N){N.pos=t;N.at=performance.now()}}draw()}
+function cmd(c,t){if(M?.loc){if(c=='toggle')au.paused?au.play():au.pause();if(c=='next')step(1);if(c=='prev')step(-1);if(c=='seek')au.currentTime=t}else{send({c,t});if(c=='seek'&&N){N.pos=t;N.at=performance.now()}}draw()}
 $('pp').onclick=()=>cmd('toggle');$('nt').onclick=()=>cmd('next');$('pv').onclick=()=>cmd('prev');$('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();if(M?.dur)cmd('seek',(e.clientX-r.left)/r.width*M.dur)};
 window.onNative=(m,i)=>{N=m&&{...m,at:performance.now()};inside=i;if(i)pin=0;else if(open)leave();draw()};
 const mm=s=>s>=0&&isFinite(s)?`${s/60|0}:${String(s%60|0).padStart(2,0)}`:'0:00';
@@ -148,8 +162,8 @@ function lyric(force){if(!M||!L.length||L[0][0]<0)return'';let i=-1;while(i+1<L.
 const p2=n=>String(n).padStart(2,0);
 function tick(){const d=new Date,h=p2(d.getHours())+':'+p2(d.getMinutes()),s=p2(d.getSeconds());T('cc',S.se?h+':'+s:h);T('k1',h);T('k2',(S.se?s+'s · ':'')+d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'short'}));
 const day=d.toDateString();for(const a of AL)if(a.on&&a.t==h&&a.f!=day){a.f=day;save('alarms',AL);fire(a)}if(snz&&d>=snz.at){const a=snz.a;snz=null;fire(a)}
-const nx=AL.filter(a=>a.on).map(a=>a.t).sort(),n=nx.find(t=>t>h)||nx[0];T('nx',snz?t_('Alarm snoozed'):n?'Alarm '+n:'')}
-function fire(a){ring=a;T('r1',a.t);T('r2',a.n||'Alarm');$('rg').classList.add('s');send({c:'show'});setOpen(true);ac??=new AudioContext;ac.resume();clearInterval(bt);const b=()=>[0,.18,.36].forEach((o,i)=>{const g=ac.createGain(),c=ac.createOscillator(),t=ac.currentTime+o;c.frequency.value=[880,1108,1318][i];g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);c.connect(g).connect(ac.destination);c.start(t);c.stop(t+.32)});b();bt=setInterval(b,1000)}
+const nx=AL.filter(a=>a.on).map(a=>a.t).sort(),n=nx.find(t=>t>h)||nx[0];T('nx',snz?t_('Alarm snoozed'):n?t_('Alarm')+' '+n:'')}
+function fire(a){ring=a;T('r1',a.t);T('r2',a.n||t_('Alarm'));$('rg').classList.add('s');send({c:'show'});setOpen(true);ac??=new AudioContext;ac.resume();clearInterval(bt);const b=()=>[0,.18,.36].forEach((o,i)=>{const g=ac.createGain(),c=ac.createOscillator(),t=ac.currentTime+o;c.frequency.value=[880,1108,1318][i];g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.3);c.connect(g).connect(ac.destination);c.start(t);c.stop(t+.32)});b();bt=setInterval(b,1000)}
 function stop(z){clearInterval(bt);if(z)snz={a:ring,at:new Date(Date.now()+3e5)};ring=null;$('rg').classList.remove('s');tick();if(!inside)setOpen(false)}
 $('st').onclick=()=>stop();$('sn').onclick=()=>stop(true);
 $('af').onsubmit=e=>{e.preventDefault();const t=$('at').value,d=new Date,now=p2(d.getHours())+':'+p2(d.getMinutes());AL.push({t,n:$('an').value.trim(),on:true,f:t==now?d.toDateString():undefined});AL.sort((a,b)=>a.t<b.t?-1:1);$('an').value='';document.activeElement.blur();alarms()};
