@@ -3,6 +3,7 @@
 use std::{env, fs, os::windows::process::CommandExt, path::{Path, PathBuf}, process::Command, thread, time::Duration};
 use windows::core::{w, Interface, Result, HSTRING, PCWSTR};
 use windows::Win32::Foundation::{LPARAM, WPARAM};
+use windows::Win32::Globalization::{GetUserDefaultUILanguage, GetUserPreferredUILanguages};
 use windows::Win32::System::{Com::*, Registry::*};
 use windows::Win32::UI::{Shell::*, WindowsAndMessaging::*};
 
@@ -162,6 +163,23 @@ fn uninstall(dir: &Path, prog: Progress) -> std::io::Result<()> {
 
 const LANGS: [&str; 6] = ["en", "id", "fa", "tr", "az", "ru"];
 
+fn language_from_tag(tag: &str) -> Option<&'static str> {
+    let primary = tag.split(['-', '_']).next()?.to_ascii_lowercase();
+    LANGS.iter().copied().find(|language| *language == primary)
+}
+
+fn language_from_primary_lcid(lcid: u16) -> &'static str {
+    match lcid & 0x03ff {
+        0x0009 => "en",
+        0x0021 => "id",
+        0x0029 => "fa",
+        0x001f | 0x004f => "tr",
+        0x002c => "az",
+        0x0019 => "ru",
+        _ => "en",
+    }
+}
+
 fn language() -> &'static str {
     let (mut b, mut n) = ([0u16; 8], 16u32);
     let ok = unsafe {
@@ -169,6 +187,54 @@ fn language() -> &'static str {
     };
     let code = String::from_utf16_lossy(&b[..2]);
     LANGS.into_iter().find(|l| ok && *l == code).unwrap_or("en")
+}
+
+fn detect_system_language() -> &'static str {
+    let mut count = 0u32;
+    let mut chars = 0u32;
+    // MUI_LANGUAGE_NAME = 0x8. The result is a MULTI_SZ list of language tags.
+    let _ = unsafe { GetUserPreferredUILanguages(0x8, &mut count, None, &mut chars) };
+    if chars > 1 {
+        let mut buffer = vec![0u16; chars as usize];
+        if unsafe {
+            GetUserPreferredUILanguages(
+                0x8,
+                &mut count,
+                Some(windows::core::PWSTR(buffer.as_mut_ptr())),
+                &mut chars,
+            )
+        }
+        .is_ok()
+        {
+            for tag in buffer.split(|ch| *ch == 0).filter(|tag| !tag.is_empty()) {
+                let tag = String::from_utf16_lossy(tag);
+                if let Some(language) = language_from_tag(&tag) {
+                    return language;
+                }
+            }
+        }
+    }
+    language_from_primary_lcid(unsafe { GetUserDefaultUILanguage() })
+}
+
+#[cfg(test)]
+mod language_tests {
+    use super::{language_from_primary_lcid, language_from_tag};
+
+    #[test]
+    fn maps_supported_windows_ui_languages() {
+        assert_eq!(language_from_tag("ru-RU"), Some("ru"));
+        assert_eq!(language_from_tag("en-US"), Some("en"));
+        assert_eq!(language_from_tag("az-Latn-AZ"), Some("az"));
+        assert_eq!(language_from_primary_lcid(0x0419), "ru");
+        assert_eq!(language_from_primary_lcid(0x0409), "en");
+    }
+
+    #[test]
+    fn unsupported_language_falls_back_to_english_not_russian() {
+        assert_eq!(language_from_tag("de-DE"), None);
+        assert_eq!(language_from_primary_lcid(0x0407), "en");
+    }
 }
 
 fn autostart() -> bool {
@@ -216,6 +282,13 @@ fn main() {
 
 fn ui(dir: PathBuf, un: bool) {
     let event_loop = EventLoopBuilder::<Msg>::with_user_event().build();
+    let selected_language = if un {
+        language()
+    } else if dir.join("MadNotch.exe").exists() {
+        language()
+    } else {
+        detect_system_language()
+    };
     let size = LogicalSize::new(420.0, 330.0);
     let window = WindowBuilder::new()
         .with_title("MadNotch Setup")
@@ -237,7 +310,7 @@ fn ui(dir: PathBuf, un: bool) {
     }
     let info = format!(
         "window.INFO={{un:{un},old:{},auto:{},lang:'{}',ver:'{}'}}",
-        dir.join("MadNotch.exe").exists(), autostart(), language(), env!("CARGO_PKG_VERSION")
+        dir.join("MadNotch.exe").exists(), autostart(), selected_language, env!("CARGO_PKG_VERSION")
     );
     let tmp = env::temp_dir().join(format!("MadNotch-Setup-{}", std::process::id()));
     let mut ctx = WebContext::new(Some(tmp.clone()));
@@ -302,7 +375,19 @@ fn ui(dir: PathBuf, un: bool) {
                             // Jeda singkat supaya tiap langkah terbaca.
                             thread::sleep(Duration::from_millis(280));
                         };
-                        let res = if un { uninstall(&dir, &prog) } else { install(&dir, desktop, auto, &prog).map(|_| reg(SETTINGS, w!("Lang"), lang)) };
+                        let res = if un {
+                            uninstall(&dir, &prog)
+                        } else {
+                            install(&dir, desktop, auto, &prog).and_then(|exe| {
+                                reg(SETTINGS, w!("Lang"), lang);
+                                // Start the newly installed app immediately so the island
+                                // is available as soon as the installer finishes.
+                                Command::new(&exe)
+                                    .current_dir(&dir)
+                                    .spawn()
+                                    .map(|_| ())
+                            })
+                        };
                         js(match res {
                             Ok(()) => "done()".into(),
                             Err(e) => format!("fail({:?})", e.to_string()),

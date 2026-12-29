@@ -1,5 +1,6 @@
 #![windows_subsystem = "windows"]
 mod media;
+mod system_monitor;
 mod tray;
 mod update;
 
@@ -25,6 +26,7 @@ pub enum Msg {
     Js(String),
     Tray(u32),
     Update(std::path::PathBuf, String),
+    SystemMonitor(Value),
 }
 
 const RUN: windows::core::PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
@@ -142,6 +144,7 @@ fn main() {
         .unwrap_or_else(std::env::temp_dir)
         .join(ID);
     update::start(event_loop.create_proxy(), data.join("update"));
+    system_monitor::start(event_loop.create_proxy());
     let mut pending = None;
     let mut ctx = WebContext::new(Some(data));
     let proxy = event_loop.create_proxy();
@@ -223,6 +226,9 @@ fn main() {
                 pending = Some((exe, tag));
                 let _ = webview.evaluate_script("window.updateReady&&updateReady()");
             }
+            Event::UserEvent(Msg::SystemMonitor(snapshot)) => {
+                let _ = webview.evaluate_script(&format!("window.systemMonitorUpdate&&window.systemMonitorUpdate({snapshot})"));
+            }
             Event::UserEvent(Msg::Js(s)) => {
                 let _ = webview.evaluate_script(&s);
             }
@@ -246,6 +252,15 @@ fn main() {
                     "lang" => set_language(v["v"].as_str().unwrap_or("en")),
                     "vol" => volume(n("t") as i32),
                     "updates" => update::ENABLED.store(v["on"].as_bool().unwrap_or(false), Relaxed),
+                    "systemMonitor" => system_monitor::configure(
+                        v["on"].as_bool().unwrap_or(false),
+                        v["interval"].as_u64().unwrap_or(1000),
+                    ),
+                    "systemMonitorNetwork" => {
+                        if let Some(selection) = v["selection"].as_str() {
+                            system_monitor::select_network(selection);
+                        }
+                    }
                     "update" => {
                         if let Some((exe, tag)) = pending.take() {
                             update::install(&exe, &tag);
